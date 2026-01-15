@@ -11,6 +11,17 @@ _RULES_NIXPKGS_COMMIT = "cb0f9be1798131ea4336fd02b850edeeb1972680"
 
 _RULES_NIXPKGS_HASH = "sha256-xQQb/x9h1OfDrinsa5N09e7KUv8opAoUbVxGKtQtv4E="
 
+archive_override(
+    module_name = "rules_java",
+    integrity = "sha256-bvJtT5eOi0z1zh1HUy1wy2LNGEMSJ6HIAHyPeEMkPAY=",
+    patch_args = ["-p1"],
+    patches = [
+        "//build:rules_java_ijar.patch",
+        "//build:rules_java_singlejar.patch",
+    ],
+    urls = ["https://github.com/bazelbuild/rules_java/releases/download/9.3.0/rules_java-9.3.0.tar.gz"],
+)
+
 # It would be nice if rules_nixpkgs cut new versions sometimes
 archive_override(
     module_name = "rules_nixpkgs_core",
